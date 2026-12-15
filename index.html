@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover comfortable BnBs across East Africa with BnB Spot Kenya.">
+    <title>BnB Spot Kenya | Your Stay. Your Spot.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="BnB Spot Kenya home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.4 12 4l9 7.4M5.5 10v9h13v-9M9.5 19v-5h5v5"/></svg>
+        </span>
+        <span>BnB Spot <strong>Kenya</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#destinations">Destinations</a>
+        <a href="#stays">Browse stays</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="header-phone" href="tel:+254183824082">
+        <span>Need help?</span>
+        <strong>+254 183 824082</strong>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-glow hero-glow-one"></div>
+        <div class="hero-glow hero-glow-two"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Discover your next escape</p>
+          <h1>Your Stay.<br><em>Your Spot.</em></h1>
+          <p class="hero-copy">Handpicked BnBs across Kenya, from city escapes to unforgettable coastal weekends.</p>
+
+          <form class="search-panel" id="searchForm">
+            <div class="search-field location-field">
+              <label for="location">Where are you going?</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <select id="location" name="location">
+                  <option value="">All destinations</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-field area-field">
+              <label for="area">Choose an area</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+                <select id="area" name="area" disabled>
+                  <option value="">Any area</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-field keyword-field">
+              <label for="keyword">What are you looking for?</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input id="keyword" name="keyword" type="search" placeholder="e.g. beach, family...">
+              </div>
+            </div>
+            <button class="search-button" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <span>Find my stay</span>
+            </button>
+          </form>
+        </div>
+        <div class="hero-stats" aria-label="BnB Spot Kenya statistics">
+          <div><strong>50+</strong><span>Curated stays</span></div>
+          <div><strong>10</strong><span>Destinations</span></div>
+          <div><strong>4.9</strong><span>Average rating</span></div>
+        </div>
+      </section>
+
+      <section class="destinations section" id="destinations">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow dark">Explore Kenya</p>
+            <h2>Find a place for every <em>story</em></h2>
+          </div>
+          <p>From vibrant city neighborhoods to quiet lakeside retreats, discover a stay that feels just right.</p>
+        </div>
+        <div class="destination-grid" id="destinationGrid"></div>
+      </section>
+
+      <section class="stays section" id="stays">
+        <div class="section-heading stays-heading">
+          <div>
+            <p class="eyebrow dark">Featured stays</p>
+            <h2 id="resultsTitle">Homes worth <em>discovering</em></h2>
+          </div>
+          <button class="clear-button" id="clearFilters" hidden>Clear filters</button>
+        </div>
+        <div class="active-filter" id="activeFilter" hidden></div>
+        <div class="listing-grid" id="listingGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span>⌂</span>
+          <h3>No stays found</h3>
+          <p>Try another destination or a broader keyword.</p>
+          <button id="emptyClear">View all stays</button>
+        </div>
+      </section>
+
+      <section class="about section" id="about">
+        <div class="about-card">
+          <div>
+            <p class="eyebrow">The BnB Spot promise</p>
+            <h2>Comfort you can count on.<br><em>Places you'll remember.</em></h2>
+          </div>
+          <p>We make finding a great stay simple. Every listing is selected for comfort, character, and a warm Kenyan welcome.</p>
+          <a href="tel:+254183824082">Talk to our team <span>→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.4 12 4l9 7.4M5.5 10v9h13v-9M9.5 19v-5h5v5"/></svg>
+        </span>
+        <span>BnB Spot <strong>Kenya</strong></span>
+      </a>
+      <p>© <span id="year"></span> BnB Spot Kenya. Your stay, your spot.</p>
+      <a href="tel:+254183824082">+254 183 824082</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

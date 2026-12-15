@@ -1,0 +1,114 @@
+{
+  "locations": [
+    {
+      "name": "Nairobi",
+      "areas": ["Kilimani", "Roysambu", "Kasarani", "Westlands", "South B", "South C", "Ruaka"],
+      "listings": [
+        {"title":"Kilimani Urban Retreat","area":"Kilimani","type":"Apartment","description":"A bright, quiet apartment with a balcony and easy access to Nairobi's cafés.","price":7200,"rating":4.9,"guests":2,"bedrooms":1,"image":"images/airbnb1.jpeg"},
+        {"title":"Roysambu Garden Studio","area":"Roysambu","type":"Studio","description":"A cozy modern studio with a peaceful garden outlook and fast Wi-Fi.","price":4800,"rating":4.7,"guests":2,"bedrooms":1,"image":"images/airbnb2.jpeg"},
+        {"title":"Kasarani Family House","area":"Kasarani","type":"Home","description":"A spacious family-friendly home close to shops and transport links.","price":8900,"rating":4.8,"guests":5,"bedrooms":3,"image":"images/Airbnb3.jpeg"},
+        {"title":"Westlands Skyline Stay","area":"Westlands","type":"Apartment","description":"A stylish high-rise stay with sweeping city views and a rooftop pool.","price":11500,"rating":5,"guests":3,"bedrooms":2,"image":"images/airbnb4.jpeg"},
+        {"title":"South C Cozy Corner","area":"South C","type":"Apartment","description":"A welcoming apartment with thoughtful touches and easy airport access.","price":6500,"rating":4.8,"guests":3,"bedrooms":2,"image":"images/Airbnb5.jpeg"}
+      ]
+    },
+    {
+      "name":"Naivasha",
+      "areas":["Moi South Lake Road","Karagita","Naivasha town"],
+      "listings":[
+        {"title":"Lakeview Weekend Haven","area":"Moi South Lake Road","type":"Cottage","description":"A relaxed cottage with lake views, outdoor seating, and room to unwind.","price":9800,"rating":4.9,"guests":4,"bedrooms":2,"image":"images/Airbnb6.jpeg"},
+        {"title":"Karagita Garden BnB","area":"Karagita","type":"Guesthouse","description":"A charming garden stay close to the lake and local restaurants.","price":6200,"rating":4.7,"guests":3,"bedrooms":1,"image":"images/Airbnb7.jpeg"},
+        {"title":"Naivasha Town Loft","area":"Naivasha town","type":"Apartment","description":"A central, comfortable apartment ideal for short weekend breaks.","price":5400,"rating":4.6,"guests":2,"bedrooms":1,"image":"images/airbnb1.jpeg"},
+        {"title":"Acacia Lakeside Cottage","area":"Moi South Lake Road","type":"Cottage","description":"A private cottage surrounded by greenery with a large patio.","price":11000,"rating":4.9,"guests":5,"bedrooms":3,"image":"images/airbnb2.jpeg"},
+        {"title":"Karagita Sunrise Studio","area":"Karagita","type":"Studio","description":"A sunny self-contained studio made for slow mornings and lake days.","price":4700,"rating":4.8,"guests":2,"bedrooms":1,"image":"images/Airbnb3.jpeg"}
+      ]
+    },
+    {
+      "name":"Nakuru",
+      "areas":["Milimani","Section 58","Naka","Lanet"],
+      "listings":[
+        {"title":"Milimani Calm House","area":"Milimani","type":"Home","description":"A peaceful modern home with generous living spaces and a leafy garden.","price":8500,"rating":4.9,"guests":4,"bedrooms":2,"image":"images/airbnb4.jpeg"},
+        {"title":"Section 58 City Studio","area":"Section 58","type":"Studio","description":"A clean, convenient studio for business trips and short family visits.","price":4500,"rating":4.7,"guests":2,"bedrooms":1,"image":"images/Airbnb5.jpeg"},
+        {"title":"Naka Family Nook","area":"Naka","type":"Apartment","description":"A warm apartment with ample room for families and a fully equipped kitchen.","price":6900,"rating":4.8,"guests":5,"bedrooms":3,"image":"images/Airbnb6.jpeg"},
+        {"title":"Lanet Quiet Escape","area":"Lanet","type":"Guesthouse","description":"A restful guesthouse on a quiet road with a lovely outdoor lounge.","price":5800,"rating":4.8,"guests":3,"bedrooms":2,"image":"images/Airbnb7.jpeg"},
+        {"title":"Milimani Executive Suite","area":"Milimani","type":"Suite","description":"A refined suite with a work corner and premium hotel-style finishes.","price":10200,"rating":4.9,"guests":2,"bedrooms":1,"image":"images/airbnb1.jpeg"}
+      ]
+    },
+    {
+      "name":"Mombasa",
+      "areas":["Nyali","Bamburi","Shanzu","Mtwapa"],
+      "listings":[
+        {"title":"Nyali Ocean Apartment","area":"Nyali","type":"Apartment","description":"A breezy coastal apartment close to the beach and Nyali's restaurants.","price":12500,"rating":4.9,"guests":4,"bedrooms":2,"image":"images/airbnb2.jpeg"},
+        {"title":"Bamburi Beach Bungalow","area":"Bamburi","type":"Bungalow","description":"A relaxed bungalow with tropical touches and a short walk to the sea.","price":10500,"rating":4.8,"guests":5,"bedrooms":3,"image":"images/Airbnb3.jpeg"},
+        {"title":"Shanzu Palm Studio","area":"Shanzu","type":"Studio","description":"A bright studio with a balcony, pool access, and beachside charm.","price":7600,"rating":4.7,"guests":2,"bedrooms":1,"image":"images/airbnb4.jpeg"},
+        {"title":"Mtwapa Group Getaway","area":"Mtwapa","type":"Villa","description":"A spacious villa ideal for group trips, celebrations, and lazy afternoons.","price":14000,"rating":4.9,"guests":8,"bedrooms":4,"image":"images/Airbnb5.jpeg"},
+        {"title":"Nyali Seaside Hideaway","area":"Nyali","type":"Apartment","description":"A tasteful hideaway with sea air, calm interiors, and a shared pool.","price":11800,"rating":4.8,"guests":3,"bedrooms":2,"image":"images/Airbnb6.jpeg"}
+      ]
+    },
+    {
+      "name":"Diani",
+      "areas":["Ukunda","Diani Beach","Galu"],
+      "listings":[
+        {"title":"Diani Beachfront Villa","area":"Diani Beach","type":"Villa","description":"An airy villa steps from powder-white sand with a private garden.","price":18000,"rating":5,"guests":6,"bedrooms":3,"image":"images/Airbnb7.jpeg"},
+        {"title":"Ukunda Palm House","area":"Ukunda","type":"House","description":"A laid-back house with a shaded patio, ideal for beach getaways.","price":9200,"rating":4.8,"guests":4,"bedrooms":2,"image":"images/airbnb1.jpeg"},
+        {"title":"Galu Coastal Studio","area":"Galu","type":"Studio","description":"A minimalist studio tucked near the coast for quiet, sun-filled days.","price":7800,"rating":4.7,"guests":2,"bedrooms":1,"image":"images/airbnb2.jpeg"},
+        {"title":"Diani Garden Escape","area":"Diani Beach","type":"Bungalow","description":"A tropical bungalow surrounded by palms with easy beach access.","price":12500,"rating":4.9,"guests":3,"bedrooms":2,"image":"images/Airbnb3.jpeg"},
+        {"title":"Ukunda Family Villa","area":"Ukunda","type":"Villa","description":"A spacious family villa with a pool, outdoor dining, and room to gather.","price":15500,"rating":4.9,"guests":7,"bedrooms":4,"image":"images/airbnb4.jpeg"}
+      ]
+    },
+    {
+      "name":"Kisumu",
+      "areas":["Milimani","Riat Hills","Mamboleo"],
+      "listings":[
+        {"title":"Kisumu Lakeview Suite","area":"Milimani","type":"Suite","description":"A polished suite overlooking the lake, perfect for work and leisure.","price":8700,"rating":4.9,"guests":2,"bedrooms":1,"image":"images/Airbnb5.jpeg"},
+        {"title":"Riat Hills Garden Home","area":"Riat Hills","type":"Home","description":"A serene hilltop home with garden views and generous living space.","price":9900,"rating":4.8,"guests":5,"bedrooms":3,"image":"images/Airbnb6.jpeg"},
+        {"title":"Mamboleo Business Studio","area":"Mamboleo","type":"Studio","description":"A practical, comfortable studio close to the main road and city center.","price":5200,"rating":4.7,"guests":2,"bedrooms":1,"image":"images/Airbnb7.jpeg"},
+        {"title":"Milimani Sunset Apartment","area":"Milimani","type":"Apartment","description":"A warm apartment with sunset views and easy access to lakeside dining.","price":7900,"rating":4.8,"guests":3,"bedrooms":2,"image":"images/airbnb1.jpeg"},
+        {"title":"Riat Hills Family Stay","area":"Riat Hills","type":"House","description":"A spacious family house with a large kitchen and peaceful surroundings.","price":10800,"rating":4.9,"guests":6,"bedrooms":3,"image":"images/airbnb2.jpeg"}
+      ]
+    },
+    {
+      "name":"Nanyuki",
+      "areas":["Nanyuki town","Burguret","Mount Kenya outskirts"],
+      "listings":[
+        {"title":"Nanyuki Mountain Cabin","area":"Mount Kenya outskirts","type":"Cabin","description":"A cozy cabin with mountain views and a crackling outdoor fire pit.","price":12000,"rating":4.9,"guests":4,"bedrooms":2,"image":"images/Airbnb3.jpeg"},
+        {"title":"Burguret Country Cottage","area":"Burguret","type":"Cottage","description":"A charming cottage surrounded by countryside and open skies.","price":8500,"rating":4.8,"guests":3,"bedrooms":2,"image":"images/airbnb4.jpeg"},
+        {"title":"Nanyuki Town Escape","area":"Nanyuki town","type":"Apartment","description":"A convenient, modern apartment for weekend breaks and business stays.","price":6800,"rating":4.7,"guests":2,"bedrooms":1,"image":"images/Airbnb5.jpeg"},
+        {"title":"Mount Kenya View House","area":"Mount Kenya outskirts","type":"House","description":"A spacious home with unforgettable views and welcoming outdoor spaces.","price":14500,"rating":5,"guests":6,"bedrooms":3,"image":"images/Airbnb6.jpeg"},
+        {"title":"Burguret Garden Studio","area":"Burguret","type":"Studio","description":"A private studio in a lush garden setting with peaceful mornings.","price":5900,"rating":4.7,"guests":2,"bedrooms":1,"image":"images/Airbnb7.jpeg"}
+      ]
+    },
+    {
+      "name":"Eldoret",
+      "areas":["Elgon View","Kapsoya","Annex"],
+      "listings":[
+        {"title":"Elgon View Executive Home","area":"Elgon View","type":"Home","description":"A refined home with beautiful views and comfortable family spaces.","price":9800,"rating":4.9,"guests":5,"bedrooms":3,"image":"images/airbnb1.jpeg"},
+        {"title":"Kapsoya Quiet Apartment","area":"Kapsoya","type":"Apartment","description":"A calm apartment near shops, ideal for work visits and family stays.","price":6400,"rating":4.7,"guests":3,"bedrooms":2,"image":"images/airbnb2.jpeg"},
+        {"title":"Annex City Studio","area":"Annex","type":"Studio","description":"A smart, self-contained studio close to Eldoret's lively town center.","price":4700,"rating":4.6,"guests":2,"bedrooms":1,"image":"images/Airbnb3.jpeg"},
+        {"title":"Elgon View Garden Suite","area":"Elgon View","type":"Suite","description":"An elegant suite opening onto a garden with a private sitting area.","price":8200,"rating":4.8,"guests":2,"bedrooms":1,"image":"images/airbnb4.jpeg"},
+        {"title":"Kapsoya Family Residence","area":"Kapsoya","type":"House","description":"A roomy residence with a kitchen, garden, and flexible living areas.","price":10500,"rating":4.9,"guests":6,"bedrooms":3,"image":"images/Airbnb5.jpeg"}
+      ]
+    },
+    {
+      "name":"Thika / Ruiru",
+      "areas":["Thika town","Ruiru","Tatu City vicinity"],
+      "listings":[
+        {"title":"Thika Town Comfort Stay","area":"Thika town","type":"Apartment","description":"A comfortable city apartment with a bright living area and fast Wi-Fi.","price":5600,"rating":4.7,"guests":3,"bedrooms":2,"image":"images/Airbnb6.jpeg"},
+        {"title":"Ruiru Garden Apartment","area":"Ruiru","type":"Apartment","description":"A peaceful apartment with garden views and easy Nairobi connections.","price":6200,"rating":4.8,"guests":3,"bedrooms":2,"image":"images/Airbnb7.jpeg"},
+        {"title":"Tatu City Modern Studio","area":"Tatu City vicinity","type":"Studio","description":"A sleek studio in a secure development, ideal for short work stays.","price":6800,"rating":4.8,"guests":2,"bedrooms":1,"image":"images/airbnb1.jpeg"},
+        {"title":"Thika Family Bungalow","area":"Thika town","type":"Bungalow","description":"A welcoming bungalow with ample space for a relaxed family visit.","price":7900,"rating":4.8,"guests":5,"bedrooms":3,"image":"images/airbnb2.jpeg"},
+        {"title":"Ruiru Cozy Retreat","area":"Ruiru","type":"House","description":"A tidy, comfortable home with a private yard and thoughtful details.","price":7400,"rating":4.7,"guests":4,"bedrooms":2,"image":"images/Airbnb3.jpeg"}
+      ]
+    },
+    {
+      "name":"Machakos",
+      "areas":["Machakos town","Mlolongo","Syokimau"],
+      "listings":[
+        {"title":"Machakos Hilltop Home","area":"Machakos town","type":"Home","description":"A spacious hilltop home with open views and a relaxed outdoor area.","price":7500,"rating":4.8,"guests":5,"bedrooms":3,"image":"images/airbnb4.jpeg"},
+        {"title":"Mlolongo Transit Studio","area":"Mlolongo","type":"Studio","description":"A convenient studio for airport stops and short work stays.","price":4500,"rating":4.6,"guests":2,"bedrooms":1,"image":"images/Airbnb5.jpeg"},
+        {"title":"Syokimau Modern Apartment","area":"Syokimau","type":"Apartment","description":"A polished apartment with secure parking and easy airport access.","price":6900,"rating":4.8,"guests":3,"bedrooms":2,"image":"images/Airbnb6.jpeg"},
+        {"title":"Machakos Weekend Cottage","area":"Machakos town","type":"Cottage","description":"A charming cottage with a garden and plenty of room to unwind.","price":8200,"rating":4.9,"guests":4,"bedrooms":2,"image":"images/Airbnb7.jpeg"},
+        {"title":"Syokimau Family Suite","area":"Syokimau","type":"Suite","description":"A bright, family-friendly suite with modern finishes and a shared pool.","price":8800,"rating":4.8,"guests":5,"bedrooms":3,"image":"images/airbnb1.jpeg"}
+      ]
+    }
+  ]
+}
