@@ -4,8 +4,8 @@
       "name": "Nairobi",
       "areas": ["Kilimani", "Roysambu", "Kasarani", "Westlands", "South B", "South C", "Ruaka"],
       "listings": [
-        {"title":"Kilimani Urban Retreat","area":"Kilimani","type":"Apartment","description":"A bright, quiet apartment with a balcony and easy access to Nairobi's cafés.","price":7200,"rating":4.9,"guests":2,"bedrooms":1,"image":"images/airbnb1.jpeg"},
-        {"title":"Roysambu Garden Studio","area":"Roysambu","type":"Studio","description":"A cozy modern studio with a peaceful garden outlook and fast Wi-Fi.","price":4800,"rating":4.7,"guests":2,"bedrooms":1,"image":"images/airbnb2.jpeg"},
+        {"title":"Kilimani Urban Retreat","area":"Kilimani","type":"Apartment","description":"A bright, quiet apartment with a balcony and easy access to Nairobi's cafés.","price":7200,"rating":4.9,"guests":2,"bedrooms":1,"image":"images/airbnb1.jpeg","imageFolder":"nairobi-01"},
+        {"title":"Roysambu Garden Studio","area":"Roysambu","type":"Studio","description":"A cozy modern studio with a peaceful garden outlook and fast Wi-Fi.","price":4800,"rating":4.7,"guests":2,"bedrooms":1,"image":"images/airbnb2.jpeg","imageFolder":"nairobi-02"},
         {"title":"Kasarani Family House","area":"Kasarani","type":"Home","description":"A spacious family-friendly home close to shops and transport links.","price":8900,"rating":4.8,"guests":5,"bedrooms":3,"image":"images/Airbnb3.jpeg"},
         {"title":"Westlands Skyline Stay","area":"Westlands","type":"Apartment","description":"A stylish high-rise stay with sweeping city views and a rooftop pool.","price":11500,"rating":5,"guests":3,"bedrooms":2,"image":"images/airbnb4.jpeg"},
         {"title":"South C Cozy Corner","area":"South C","type":"Apartment","description":"A welcoming apartment with thoughtful touches and easy airport access.","price":6500,"rating":4.8,"guests":3,"bedrooms":2,"image":"images/Airbnb5.jpeg"}
@@ -15,8 +15,8 @@
       "name":"Naivasha",
       "areas":["Moi South Lake Road","Karagita","Naivasha town"],
       "listings":[
-        {"title":"Lakeview Weekend Haven","area":"Moi South Lake Road","type":"Cottage","description":"A relaxed cottage with lake views, outdoor seating, and room to unwind.","price":9800,"rating":4.9,"guests":4,"bedrooms":2,"image":"images/Airbnb6.jpeg"},
-        {"title":"Karagita Garden BnB","area":"Karagita","type":"Guesthouse","description":"A charming garden stay close to the lake and local restaurants.","price":6200,"rating":4.7,"guests":3,"bedrooms":1,"image":"images/Airbnb7.jpeg"},
+        {"title":"Lakeview Weekend Haven","area":"Moi South Lake Road","type":"Cottage","description":"A relaxed cottage with lake views, outdoor seating, and room to unwind.","price":9800,"rating":4.9,"guests":4,"bedrooms":2,"image":"images/Airbnb6.jpeg","imageFolder":"naivasha-01"},
+        {"title":"Karagita Garden BnB","area":"Karagita","type":"Guesthouse","description":"A charming garden stay close to the lake and local restaurants.","price":6200,"rating":4.7,"guests":3,"bedrooms":1,"image":"images/Airbnb7.jpeg","imageFolder":"naivasha-02"},
         {"title":"Naivasha Town Loft","area":"Naivasha town","type":"Apartment","description":"A central, comfortable apartment ideal for short weekend breaks.","price":5400,"rating":4.6,"guests":2,"bedrooms":1,"image":"images/airbnb1.jpeg"},
         {"title":"Acacia Lakeside Cottage","area":"Moi South Lake Road","type":"Cottage","description":"A private cottage surrounded by greenery with a large patio.","price":11000,"rating":4.9,"guests":5,"bedrooms":3,"image":"images/airbnb2.jpeg"},
         {"title":"Karagita Sunrise Studio","area":"Karagita","type":"Studio","description":"A sunny self-contained studio made for slow mornings and lake days.","price":4700,"rating":4.8,"guests":2,"bedrooms":1,"image":"images/Airbnb3.jpeg"}

@@ -1,5 +1,6 @@
 const state = {
   data: null,
+  imageManifest: {},
   filters: { location: "", area: "", keyword: "" },
   favorites: new Set(),
 };
@@ -30,9 +31,14 @@ const images = [
 
 async function initialize() {
   try {
-    const response = await fetch("data.json");
-    if (!response.ok) throw new Error("Could not load the listing data.");
-    state.data = await response.json();
+    const [dataResponse, manifestResponse] = await Promise.all([
+      fetch("data.json"),
+      fetch("images/manifest.json"),
+    ]);
+    if (!dataResponse.ok) throw new Error("Could not load the listing data.");
+    state.data = await dataResponse.json();
+    if (manifestResponse.ok) state.imageManifest = await manifestResponse.json();
+    await loadImageManifestFromGitHub();
     populateLocations();
     renderDestinations();
     renderListings();
@@ -42,6 +48,31 @@ async function initialize() {
   }
 
   document.querySelector("#year").textContent = new Date().getFullYear();
+}
+
+async function loadImageManifestFromGitHub() {
+  try {
+    const rootResponse = await fetch("https://api.github.com/repos/harry-2027-root/nnb-001/contents/images");
+    if (!rootResponse.ok) return;
+
+    const folders = (await rootResponse.json()).filter((item) => item.type === "dir");
+    const manifestEntries = await Promise.all(folders.map(async (folder) => {
+      const folderResponse = await fetch(folder.url);
+      if (!folderResponse.ok) return [folder.name, []];
+      const files = await folderResponse.json();
+      const images = files
+        .filter((file) => file.type === "file" && /\.(avif|webp|jpe?g|png|gif)$/i.test(file.name))
+        .map((file) => `${folder.name}/${file.name}`);
+      return [folder.name, images];
+    }));
+
+    const discoveredManifest = Object.fromEntries(manifestEntries);
+    if (Object.values(discoveredManifest).some((images) => images.length)) {
+      state.imageManifest = discoveredManifest;
+    }
+  } catch (error) {
+    console.warn("Could not discover image folders through GitHub; using the local manifest.", error);
+  }
 }
 
 function populateLocations() {
@@ -106,14 +137,48 @@ function getFilteredListings() {
   });
 }
 
+function getListingImages(listing) {
+  const folderImages = listing.imageFolder ? state.imageManifest[listing.imageFolder] : null;
+  if (folderImages?.length) {
+    return folderImages.map((path) => `images/${path}`);
+  }
+  return [listing.image];
+}
+
+function renderListingCarousel(listing, index) {
+  const images = getListingImages(listing);
+  if (images.length === 1) {
+    return `<img src="${images[0]}" alt="${listing.title} in ${listing.area}" loading="${index < 3 ? "eager" : "lazy"}">`;
+  }
+
+  const slides = images.map((image, slideIndex) => `
+    <div class="carousel-slide">
+      <img src="${image}" alt="${listing.title} image ${slideIndex + 1} of ${images.length}" loading="${slideIndex === 0 && index < 3 ? "eager" : "lazy"}">
+    </div>
+  `).join("");
+  const dots = images.map((_, slideIndex) => `
+    <button class="carousel-dot${slideIndex === 0 ? " active" : ""}" type="button" data-carousel-dot="${slideIndex}" aria-label="View image ${slideIndex + 1}"></button>
+  `).join("");
+
+  return `
+    <div class="listing-carousel" data-carousel>
+      <div class="carousel-track">${slides}</div>
+      <button class="carousel-control carousel-prev" type="button" data-carousel-prev aria-label="Previous image">‹</button>
+      <button class="carousel-control carousel-next" type="button" data-carousel-next aria-label="Next image">›</button>
+      <div class="carousel-dots">${dots}</div>
+    </div>
+  `;
+}
+
 function renderListings() {
   const listings = getFilteredListings();
   elements.listingGrid.innerHTML = listings.map((listing, index) => {
-    const message = encodeURIComponent(`Hello BnB Spot Kenya, I'd like to book "${listing.title}" in ${listing.area}, ${listing.location}.`);
+    const christmasPrice = getChristmasTwoNightPrice(listing);
+    const message = encodeURIComponent(`Hello BnB Spot Kenya, I'd like to book "${listing.title}" in ${listing.area}, ${listing.location} for 2 nights at the Christmas offer of KES ${christmasPrice.toLocaleString()}.`);
     return `
     <article class="listing-card">
       <div class="listing-image">
-        <img src="${listing.image}" alt="${listing.title} in ${listing.area}" loading="${index < 3 ? "eager" : "lazy"}">
+        ${renderListingCarousel(listing, index)}
         <span class="listing-badge">${listing.type}</span>
         <button class="listing-favorite" data-favorite="${listing.title}" aria-label="Save ${listing.title}" aria-pressed="${state.favorites.has(listing.title)}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
@@ -128,7 +193,7 @@ function renderListings() {
         <p>${listing.description}</p>
         <div class="listing-meta">
           <span>${listing.guests} guests · ${listing.bedrooms} bedroom${listing.bedrooms === 1 ? "" : "s"}</span>
-          <strong>KES ${listing.price.toLocaleString()} <small>/ night</small></strong>
+          <strong>KES ${christmasPrice.toLocaleString()} <small>/ 2 nights</small></strong>
         </div>
         <a class="book-button" href="https://wa.me/254183824082?text=${message}" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2 22l5.3-1.5A9.9 9.9 0 1 0 12 2Zm5.1 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.2-3.5-.7-2.9-1.1-4.8-4.2-4.9-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1.9-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.3.5c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.7-.1l1.6.8c.3.1.5.2.6.3.1.1.1.7-.1 1.3Z"/></svg>
@@ -153,6 +218,13 @@ function renderListings() {
   elements.activeFilter.innerHTML = hasFilters
     ? `Showing <strong>${listings.length}</strong> stay${listings.length === 1 ? "" : "s"} for ${filterParts.join(" · ")}`
     : "";
+}
+
+function getChristmasTwoNightPrice(listing) {
+  if (listing.type.toLowerCase() === "studio") return 3000;
+
+  const pricesByBedrooms = { 1: 3500, 2: 4000, 3: 5000 };
+  return pricesByBedrooms[listing.bedrooms] || 5000;
 }
 
 function clearFilters() {
@@ -184,6 +256,24 @@ elements.form.addEventListener("submit", (event) => {
 elements.clearFilters.addEventListener("click", clearFilters);
 elements.emptyClear.addEventListener("click", clearFilters);
 elements.listingGrid.addEventListener("click", (event) => {
+  const carouselButton = event.target.closest("[data-carousel-prev], [data-carousel-next], [data-carousel-dot]");
+  if (carouselButton) {
+    const carousel = carouselButton.closest("[data-carousel]");
+    const track = carousel.querySelector(".carousel-track");
+    const dots = [...carousel.querySelectorAll("[data-carousel-dot]")];
+    const currentDot = carousel.querySelector(".carousel-dot.active");
+    const current = dots.indexOf(currentDot);
+    let next = current;
+
+    if (carouselButton.hasAttribute("data-carousel-prev")) next = (current - 1 + dots.length) % dots.length;
+    if (carouselButton.hasAttribute("data-carousel-next")) next = (current + 1) % dots.length;
+    if (carouselButton.hasAttribute("data-carousel-dot")) next = Number(carouselButton.dataset.carouselDot);
+
+    track.style.transform = `translateX(-${next * 100}%)`;
+    dots.forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === next));
+    return;
+  }
+
   const button = event.target.closest("[data-favorite]");
   if (!button) return;
 
