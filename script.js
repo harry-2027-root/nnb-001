@@ -39,6 +39,7 @@ async function initialize() {
     state.data = await dataResponse.json();
     if (manifestResponse.ok) state.imageManifest = await manifestResponse.json();
     await loadImageManifestFromGitHub();
+    expandLocationsWithRandomListings();
     populateLocations();
     renderDestinations();
     renderListings();
@@ -48,6 +49,39 @@ async function initialize() {
   }
 
   document.querySelector("#year").textContent = new Date().getFullYear();
+}
+
+function expandLocationsWithRandomListings() {
+  const editionNames = ["Garden Edition", "City Edition", "Weekend Edition", "Select Stay", "Preferred Choice"];
+
+  state.data.locations.forEach((location) => {
+    const seed = [...location.name].reduce((sum, character) => sum + character.charCodeAt(0), 0);
+    const random = (offset) => {
+      const value = Math.sin(seed + offset * 91.17) * 10000;
+      return value - Math.floor(value);
+    };
+    const total = 6 + Math.floor(random(1) * 4);
+    const expanded = location.listings.map((listing) => ({ ...listing }));
+
+    while (expanded.length < total) {
+      const sourceIndex = Math.floor(random(expanded.length + 17) * location.listings.length);
+      const source = location.listings[sourceIndex];
+      const editionIndex = (expanded.length - location.listings.length) % editionNames.length;
+      const copyNumber = Math.floor(expanded.length / location.listings.length);
+      const suffix = copyNumber > 1 ? ` ${editionNames[(editionIndex + copyNumber) % editionNames.length]}` : ` ${editionNames[editionIndex]}`;
+
+      expanded.push({
+        ...source,
+        title: `${source.title} — ${suffix.trim()}`,
+      });
+    }
+
+    for (let index = expanded.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(random(index + 31) * (index + 1));
+      [expanded[index], expanded[swapIndex]] = [expanded[swapIndex], expanded[index]];
+    }
+    location.listings = expanded;
+  });
 }
 
 async function loadImageManifestFromGitHub() {
